@@ -25,6 +25,9 @@ class CurlMultiHandler
     private $delays = [];
     private $options = [];
 
+    /** @var CurlMultiHandle */
+    private $_mh;
+
     /**
      * This handler accepts the following options:
      *

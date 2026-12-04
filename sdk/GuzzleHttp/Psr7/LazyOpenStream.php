@@ -14,6 +14,9 @@ class LazyOpenStream implements StreamInterface
 {
     use StreamDecoratorTrait;
 
+    /** @var StreamInterface */
+    private $stream;
+
     /** @var string File to open */
     private $filename;
 
@@ -26,6 +29,8 @@ class LazyOpenStream implements StreamInterface
      */
     public function __construct($filename, $mode)
     {
+        // Allows us to have the declaraed property be lazy loaded.
+        unset($this->stream);
         $this->filename = $filename;
         $this->mode = $mode;
     }

@@ -41,6 +41,9 @@ class CurlMultiHandler
      */
     public function __construct(array $options = [])
     {
+        // Allows us to have the declaraed property be lazy loaded.
+        unset($this->_mh);
+
         $this->factory = isset($options['handle_factory'])
             ? $options['handle_factory'] : new CurlFactory(50);
 
